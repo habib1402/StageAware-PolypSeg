@@ -1,0 +1,5 @@
+# Final model, three seeds (Table "controlled comparison"). Defaults of Train.py = final model.
+# Every seed of one configuration shares --tag, so aggregate.py reports mean +- std over seeds.
+final_s1|--tag final --seed 1
+final_s2|--tag final --seed 2
+final_s3|--tag final --seed 3

@@ -1,0 +1,31 @@
+# Ablation table. Each line changes one thing relative to the final model (Train.py defaults).
+# Rows marked (3 seeds) were run with seeds 1-3; all others with seed 1 only.
+
+# Reference rows (3 seeds)
+baseline_s1|--tag baseline --seed 1 --assign none --use_bfe 0 --use_sca 0 --use_pf1 0 --use_pf2 0 --decoder plain --edge_branch 0 --ls 0
+baseline_s2|--tag baseline --seed 2 --assign none --use_bfe 0 --use_sca 0 --use_pf1 0 --use_pf2 0 --decoder plain --edge_branch 0 --ls 0
+baseline_s3|--tag baseline --seed 3 --assign none --use_bfe 0 --use_sca 0 --use_pf1 0 --use_pf2 0 --decoder plain --edge_branch 0 --ls 0
+no_gamma_s1|--tag no_gamma --seed 1 --ls 0
+no_gamma_s2|--tag no_gamma --seed 2 --ls 0
+no_gamma_s3|--tag no_gamma --seed 3 --ls 0
+
+# Boundary prior inside BFE (both BFE blocks: stride 16 and the stride-4 edge branch)
+bfe_laplace|--tag bfe_laplace --seed 1 --bfe_kernel laplace
+bfe_learn_random|--tag bfe_learn_random --seed 1 --bfe_kernel learn
+bfe_learn_sobel|--tag bfe_learn_sobel --seed 1 --bfe_kernel sobel_learn
+no_bfe|--tag no_bfe --seed 1 --use_bfe 0 --edge_bfe 0
+
+# Edge branch
+no_edge|--tag no_edge --seed 1 --edge_branch 0
+no_edge_loss|--tag no_edge_loss --seed 1 --edge_weight 0
+
+# Assignment of OSA and GFR (BFE and SCA kept)
+osa_all|--tag osa_all --seed 1 --assign osa_all
+gfr_all|--tag gfr_all --seed 1 --assign gfr_all
+swap|--tag swap --seed 1 --assign swap
+no_att|--tag no_att --seed 1 --assign none
+
+# Other modules
+no_sca|--tag no_sca --seed 1 --use_sca 0
+no_pf|--tag no_pf --seed 1 --use_pf1 0 --use_pf2 0
+with_prfe|--tag with_prfe --seed 1 --prfe cascade --prfe_gc 1
